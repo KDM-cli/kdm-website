@@ -8,7 +8,7 @@
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
-  --radius-xl: 4px;
+  --radius-xl: 2px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -30,88 +30,274 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 }
 
 :root {
   --radius: 0px;
-  /* xAI-inspired monochrome theme */
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: rgba(255, 255, 255, 0.03);
-  --card-foreground: #ffffff;
-  --popover: #000000;
-  --popover-foreground: #ffffff;
-  --primary: #ffffff;
-  --primary-foreground: #000000;
-  --secondary: rgba(255, 255, 255, 0.05);
-  --secondary-foreground: #ffffff;
-  --muted: rgba(255, 255, 255, 0.05);
-  --muted-foreground: rgba(255, 255, 255, 0.7);
-  --accent: rgba(255, 255, 255, 0.08);
-  --accent-foreground: #ffffff;
-  --destructive: #ffffff;
-  --destructive-foreground: #000000;
-  --success: #ffffff;
-  --warning: rgba(255, 255, 255, 0.7);
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.2);
-  --ring: rgba(59, 130, 246, 0.5);
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, 'Roboto Mono', Menlo, Monaco,
-               'Liberation Mono', 'DejaVu Sans Mono', 'Courier New', monospace;
+  /* Operand Paper & Cobalt Blueprint Palette */
+  --cobalt: #1e3fe0;
+  --cobalt-bright: #2b4cf0;
+  --cobalt-deep: #060b26;
+  --periwinkle: #8fa6ff;
+  --paper: #f4f4ee;
+  --paper-alt: #eaecf6;
+  --ink: #111526;
+  --ink-muted: rgba(12, 22, 64, 0.65);
+  --ink-subtle: rgba(12, 22, 64, 0.45);
+  --signal: #ffd84a;
+  --signal-hover: #ffe27a;
+  --signal-ink: #0c1640;
+  --danger: #c8332b;
+
+  /* Semantic Shadcn/Tailwind mapping */
+  --background: #f4f4ee;
+  --foreground: #111526;
+  --card: #ffffff;
+  --card-foreground: #111526;
+  --popover: #060b26;
+  --popover-foreground: #ffffff;
+  --primary: #1e3fe0;
+  --primary-foreground: #ffffff;
+  --secondary: #eaecf6;
+  --secondary-foreground: #111526;
+  --muted: #eaecf6;
+  --muted-foreground: rgba(12, 22, 64, 0.65);
+  --accent: #ffd84a;
+  --accent-foreground: #0c1640;
+  --destructive: #c8332b;
+  --destructive-foreground: #ffffff;
+  --success: #1e3fe0;
+  --warning: #ffd84a;
+  --border: rgba(30, 63, 224, 0.18);
+  --input: rgba(30, 63, 224, 0.25);
+  --ring: rgba(30, 63, 224, 0.45);
+
+  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, "Liberation Mono", monospace;
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--cobalt-deep);
+  }
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 }
 
 @layer utilities {
-  .font-mono { font-family: var(--font-mono); }
-  .font-sans { font-family: var(--font-sans); }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
 
   .btn-mono {
     font-family: var(--font-mono);
     text-transform: uppercase;
-    letter-spacing: 1.4px;
-    font-size: 14px;
-    font-weight: 400;
+    letter-spacing: 0.1em;
+    font-size: 12px;
+    font-weight: 500;
   }
 
-  .grid-bg {
+  .blueprint-grid-cobalt {
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
     background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
   }
 
-  .animate-blink { animation: blink 1s step-end infinite; }
+  .blueprint-grid-paper {
+    background-image:
+      linear-gradient(rgba(30, 63, 224, 0.065) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 63, 224, 0.065) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .animate-blink {
+    animation: blink 1s step-end infinite;
+  }
 }
 
 @keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes liquidShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 @layer components {
-  .doc-prose h2 { font-family: var(--font-mono); font-size: 1.5rem; margin-top: 2rem; color: var(--color-foreground); }
-  .doc-prose h3 { font-family: var(--font-mono); font-size: 1.125rem; margin-top: 1.5rem; color: var(--color-foreground); }
-  .doc-prose p { margin: 0.75rem 0; }
-  .doc-prose ul { list-style: disc; padding-left: 1.25rem; margin: 0.75rem 0; }
-  .doc-prose ol { list-style: decimal; padding-left: 1.25rem; margin: 0.75rem 0; }
-  .doc-prose code { font-family: var(--font-mono); font-size: 0.875em; background: rgba(255,255,255,0.06); padding: 0.1em 0.35em; border: 1px solid var(--color-border); }
-  .doc-prose pre { font-family: var(--font-mono); font-size: 0.875rem; background: rgba(255,255,255,0.04); border: 1px solid var(--color-border); padding: 1rem; overflow-x: auto; margin: 1rem 0; }
-  .doc-prose pre code { background: transparent; border: 0; padding: 0; }
-  .doc-prose a { color: var(--color-foreground); text-decoration: underline; text-underline-offset: 3px; }
+  .doc-prose h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-size: 1.6rem;
+    margin-top: 2.5rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(30, 63, 224, 0.18);
+    color: var(--ink);
+    scroll-margin-top: 5.5rem;
+  }
+  .doc-prose h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    font-size: 1.2rem;
+    margin-top: 1.85rem;
+    color: var(--ink);
+    scroll-margin-top: 5.5rem;
+  }
+  .doc-prose h4 {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 1.35rem;
+    color: var(--cobalt);
+    scroll-margin-top: 5.5rem;
+  }
+  .doc-prose p {
+    margin: 0.8rem 0;
+    color: rgba(17, 21, 38, 0.85);
+  }
+  .doc-prose strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .doc-prose ul {
+    list-style: disc;
+    padding-left: 1.35rem;
+    margin: 0.8rem 0;
+    color: rgba(17, 21, 38, 0.85);
+  }
+  .doc-prose ol {
+    list-style: decimal;
+    padding-left: 1.35rem;
+    margin: 0.8rem 0;
+    color: rgba(17, 21, 38, 0.85);
+  }
+  .doc-prose li + li {
+    margin-top: 0.3rem;
+  }
+  .doc-prose blockquote {
+    border-left: 3px solid var(--cobalt);
+    background: var(--paper-alt);
+    padding: 0.85rem 1.15rem;
+    margin: 1.25rem 0;
+    color: var(--ink);
+  }
+  .doc-prose blockquote p {
+    margin: 0;
+    color: var(--ink);
+  }
+  .doc-prose hr {
+    border: 0;
+    border-top: 1px solid rgba(30, 63, 224, 0.2);
+    margin: 2.25rem 0;
+  }
+  .doc-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    background: var(--paper-alt);
+    color: var(--cobalt);
+    padding: 0.12em 0.38em;
+    border: 1px solid rgba(30, 63, 224, 0.22);
+  }
+  .doc-prose pre {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    background: var(--cobalt-deep);
+    color: #eaecf6;
+    border: 1px solid rgba(30, 63, 224, 0.4);
+    padding: 1.1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1.15rem 0;
+  }
+  .doc-prose pre code {
+    background: transparent;
+    color: #eaecf6;
+    border: 0;
+    padding: 0;
+  }
+  .doc-prose a {
+    color: var(--cobalt);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+  }
+  .doc-prose a:hover {
+    color: var(--ink);
+  }
+  .doc-prose .doc-table-wrap {
+    overflow-x: auto;
+    margin: 1.35rem 0;
+    border: 1px solid rgba(30, 63, 224, 0.22);
+    background: #ffffff;
+  }
+  .doc-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: left;
+  }
+  .doc-prose thead {
+    background: var(--paper-alt);
+  }
+  .doc-prose th {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cobalt);
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(30, 63, 224, 0.22);
+    white-space: nowrap;
+  }
+  .doc-prose td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(30, 63, 224, 0.12);
+    vertical-align: top;
+    color: rgba(17, 21, 38, 0.88);
+  }
+  .doc-prose tbody tr:last-child td {
+    border-bottom: 0;
+  }
 }
