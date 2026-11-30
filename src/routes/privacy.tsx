@@ -1,35 +1,44 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { Crosshairs } from "@/components/blueprint/Crosshairs";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
   head: () => ({
     meta: [
-      { title: "Privacy Policy — KDM" },
-      { name: "description", content: "Privacy Policy for KDM CLI." },
+      { title: "Privacy Policy — KDM Labs" },
+      { name: "description", content: "Privacy Policy for KDM CLI and KDC CLI." },
     ],
   }),
 });
 
 function PrivacyPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col bg-[#f4f4ee] blueprint-grid-paper text-[#111526]">
       <Navbar />
-      <main className="container mx-auto px-6 py-24 max-w-3xl">
-        <h1 className="font-mono text-2xl uppercase tracking-[1.4px] mb-8">Privacy Policy</h1>
-        <div className="doc-prose text-sm text-foreground/70 space-y-4">
-          <p>KDM CLI does not collect, store, or transmit any personal data.</p>
-          <p>
-            The tool runs entirely in your terminal and communicates only with your local Docker
-            daemon and Kubernetes API server. No telemetry, analytics, or usage data is sent to
-            external servers.
+      <main className="flex-1 container mx-auto px-4 sm:px-6 py-16 md:py-24 max-w-3xl">
+        <div className="relative border border-[#1e3fe0]/22 bg-white p-8 sm:p-12">
+          <Crosshairs tone="paper" corners="all" />
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#1e3fe0] mb-3">
+            // Legal
           </p>
-          <p>
-            If you choose to install KDM via a package manager (Homebrew, npm, etc.), your
-            interaction is governed by that package manager's privacy policy, not by KDM's.
-          </p>
-          <p>For questions, open an issue on GitHub.</p>
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-8">
+            Privacy Policy
+          </h1>
+          <div className="doc-prose text-sm sm:text-base space-y-4">
+            <p>KDM Labs CLIs do not collect, store, or transmit telemetry or analytics data.</p>
+            <p>
+              The tools run directly in your terminal and communicate with your local Docker daemon
+              and Kubernetes API server, plus any AI provider or alert endpoint you explicitly
+              configure.
+            </p>
+            <p>
+              If you install KDM or KDC via a package manager (npm, Homebrew, etc.), your download
+              is governed by that package manager&apos;s privacy policy.
+            </p>
+            <p>For questions, open an issue on GitHub.</p>
+          </div>
         </div>
       </main>
       <Footer />

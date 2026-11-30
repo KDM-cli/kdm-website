@@ -37,25 +37,25 @@
 
 ## About
 
-This repository contains the marketing website for **KDM** — a cloud-native CLI that streams real-time health, logs, and metrics for Kubernetes clusters, Docker hosts, and Minikube from a single unified command.
+This repository contains the marketing and documentation website for **KDM Labs** (`KDM` and `KDC`) — featuring **KDM** (Kubernetes Docker Monitor), a terminal-first monitoring and diagnostic CLI for Kubernetes clusters, Docker hosts, and Minikube.
 
-The website serves as both a landing page and documentation hub for the KDM CLI project. It features:
+The website serves as both a landing page and documentation hub. It features:
 
-- **Landing page** with hero, features, live command demos, and call-to-action sections
-- **Documentation** with search, sidebar navigation, and markdown-rendered content
-- **Dark, monochrome design** inspired by terminal aesthetics
+- **Landing pages** with hero, features, live command demos, and call-to-action sections
+- **Documentation** with sidebar navigation and markdown-rendered guides, CLI references, architecture specs, and release notes
+- **Cobalt & Paper blueprint design** with WebGL shader backgrounds and interactive infrastructure diagrams
 - **Responsive layout** optimized for all screen sizes
 
 ### Key Features (of KDM CLI)
 
 | Feature | Description |
 |---------|-------------|
-| **Unified visibility** | `kdm show <target>` — list pods, containers, runners, and Minikube nodes across clouds |
-| **Health diagnostics** | `kdm health <target>` — probe liveness, readiness, restarts, and resource pressure |
-| **Live watch mode** | `kdm watch` — real-time streaming metrics with millisecond updates |
-| **Smart log tailing** | `kdm logs <name>` — structured log parsing with multi-line stitching and instant search |
-| **Cloud-synced state** | Securely sync cluster state across your team |
-| **Zero-trust by default** | Read-only kubeconfig context, scoped tokens, end-to-end encrypted streams |
+| **Unified visibility** | `kdm show [target]` — inspect Docker containers, Kubernetes pods, runners, nodes, and Minikube profiles |
+| **Health & live watch** | `kdm health` / `kdm watch` — monitor host CPU/RAM and workloads with live log, AI, and restart shortcuts |
+| **Searchable logs** | `kdm logs [name]` — stream and search pod/container logs with Docker-to-Kubernetes fallback |
+| **22+ cluster analyzers** | `kdm analyze` — run 22 built-in K8s analyzers plus KEDA, Kyverno, Prometheus, and custom CRD rules |
+| **Multi-Agent SRE & AI Copilot** | `kdm analyze --multi-agent` / `kdm copilot` — Python + Ollama council, 4-tab Copilot shell, 14 AI providers, and `[y/N]` `SafetyPrompt` gating |
+| **MCP, HTTP & Alerts** | `kdm serve --mcp` / `--http` & `kdm config setup` — localhost REST API, JSON-RPC 2.0 MCP stdio server, Discord/SMTP alerts |
 
 > **Note:** This repo hosts the *website*. The KDM CLI tool lives at [github.com/KDM-cli/kdm-cli](https://github.com/KDM-cli/kdm-cli).
 
